@@ -3,7 +3,9 @@
 Based on upstream **v0.1.44**, commit
 `65b8760d1365e84e5bd799c7fa1d3e0d7c3b4fe2`. This is the version string found in
 the owner's validated flash prefix; full image/release matching is still pending.
-GPL-3.0-only, original history/notices retained. No device has been flashed.
+All 917,504 validated application-prefix bytes also match the official release;
+the complete installed image remains unverified. GPL-3.0-only, original
+history/notices retained. No device has been flashed.
 
 The existing `cyd-s3-4` environment already supports FNK0104S. Display, touch,
 SD, USB/MIDI and application code remain upstream's implementations.
@@ -28,7 +30,14 @@ this candidate must never be presented as recovering the exact original binary.
 
 ## Qualification still required
 
-- Build `cyd-s3-4` against the pinned release configuration; record image/hash.
+The host build at source `f4299356e09afc8b34fd80558e48ff970fd6b886` passed:
+`cyd-s3-4`, visible version `v0.1.44-launcher.1`, application 2,166,256 bytes,
+SHA-256 `ab7c147fb745275d3ae6e081b2c575a5fe1de96e190503563b730a24e408ebe3`.
+Offline image checksum/hash is valid and the update guard is present. Build
+procedure and sanitized manifest live in the coordinating repository's
+`docs/BUILD.md` and `docs/evidence/20261122-175758-fm1buddyrelease-08e1cc28.json`.
+Compilation is not hardware qualification. Remaining checks:
+
 - Preserve full existing flash and SD, identify PCB revision and actual app size.
 - Under approved Launcher installation, confirm the self-update message returns
   before any OTA write, and all other app images/metadata retain their hashes.
