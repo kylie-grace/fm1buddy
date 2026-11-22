@@ -8,6 +8,7 @@
 #include <esp_crt_bundle.h>
 #include <esp_http_client.h>
 #include <esp_ota_ops.h>
+#include <esp_partition.h>
 #include <ff.h>
 #include <mbedtls/platform.h>
 #include <mbedtls/sha256.h>
@@ -702,6 +703,12 @@ bool hal::listDir(const char* path, void (*fn)(const char* name, uint32_t size, 
 #define IMAGE_APP_AT 0x10000
 
 const char* hal::selfUpdate(const char* path, void (*progress)(uint32_t, uint32_t)) {
+  // Launcher keeps itself in a test partition and manages the other OTA slots.
+  // The next slot can belong to a different app: let Launcher own app updates.
+  // Standalone default_16MB.csv has no test partition and keeps its OTA behavior.
+  if (esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_TEST, nullptr)) {
+    return "Update FM1 Buddy through Launcher on this device.";
+  }
   FILE* f = fopen(path, "rb");
   if (!f) {
     return "The download isn't on the SD card.";
