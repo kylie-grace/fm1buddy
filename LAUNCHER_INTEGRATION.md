@@ -82,12 +82,31 @@ timer/sleep path; standalone and other-board builds prove the feature unavailabl
 without hardware calls. Run `tools/test-launcher-return.ps1` in the established F:
 environment. Evidence: `F:\ESP32Platform\audit\host-tests\20261123-002437-fm1-return`.
 This does not test real GPIO timing, USB MIDI delivery, display readability or
-the visible Settings gesture. New MCU build and physical return checks are
-pending; the successful v1 sleep/touch test above is not a v2 button test.
+the visible Settings gesture. Physical return checks remain pending; the
+successful v1 sleep/touch test above is not a v2 button test.
 
 The coordinating `Build-Firmware.ps1 -Component FM1BuddyRelease` sets the visible
 version `v0.1.44-launcher.2` and managed flag. Install only its raw application in
 the existing owned FM1 slot after the usual independent verification; never
 replace the platform's table, bootloader, NVS or other applications with the
 standalone build bundle.
+
+### v2 build evidence, not deployment
+
+Source `c20b4b586e4427120849b0a374c2d2ea14c90fd1` built successfully with the
+unchanged matched-release `cyd-s3-4` platform/core pins and the flags above.
+Audit: `F:\ESP32Platform\audit\builds\20261123-002518-fm1buddyrelease-ebd126fb`.
+Raw application:
+`F:\ESP32Platform\builds\20261123-002518-fm1buddyrelease-ebd126fb\firmware.bin`.
+
+- Size: **2,167,840 bytes**, leaving 60,384 bytes in the existing `0x220000` slot.
+- SHA-256: `d07360c470967e81dcd8deeb1e229673134daa4db368d42b16e4e23a22c60212`.
+- Offline esptool image checksum and validation hash: valid; ESP32-S3 header valid.
+- Visible `v0.1.44-launcher.2`, managed-return and existing self-update-guard text
+  were checked in the image. Static RAM usage reported 130,924 bytes.
+
+This candidate has not been installed or booted as part of this component work.
+The owner-confirmed installed v1 remains the last physically verified FM1 build.
+Installation, namespace preservation, UART timer return, the visible Settings
+tap and real pedal/MIDI regression must be recorded separately when performed.
 Tracking and approval gates: https://gitea.katrax.xyz/katrax/esp32-platform
