@@ -6,6 +6,7 @@
 #include <WiFi.h>
 #include <dirent.h>
 #include <esp_crt_bundle.h>
+#include <esp_app_format.h>
 #include <esp_http_client.h>
 #include <esp_ota_ops.h>
 #include <esp_partition.h>
@@ -701,6 +702,20 @@ bool hal::listDir(const char* path, void (*fn)(const char* name, uint32_t size, 
 
 // where the app starts in an installer .bin (the partition table's first app slot)
 #define IMAGE_APP_AT 0x10000
+
+bool hal::launcherAvailable() {
+#if FM1BUDDY_LAUNCHER_RETURN && defined(ST7796_DRIVER)
+  const esp_partition_t* launcher =
+      esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_TEST, nullptr);
+  esp_image_header_t header = {};
+  return launcher && launcher->address == IMAGE_APP_AT && launcher->size >= sizeof header &&
+         esp_partition_read(launcher, 0, &header, sizeof header) == ESP_OK &&
+         header.magic == ESP_IMAGE_HEADER_MAGIC && header.chip_id == ESP_CHIP_ID_ESP32S3 &&
+         header.segment_count > 0 && header.segment_count <= ESP_IMAGE_MAX_SEGMENTS;
+#else
+  return false;
+#endif
+}
 
 const char* hal::selfUpdate(const char* path, void (*progress)(uint32_t, uint32_t)) {
   // Launcher keeps itself in a test partition and manages the other OTA slots.

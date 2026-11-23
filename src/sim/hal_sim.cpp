@@ -202,6 +202,9 @@ void hal::sleep() {
   hal::log("sim: the board would sleep now, until the screen is touched");
 }
 
+bool hal::launcherAvailable() { return false; }
+const char* hal::returnToLauncher() { return "Launcher return is unavailable in the simulator."; }
+
 bool hal::wifiScan(std::vector<Ap>& out) {
   std::this_thread::sleep_for(std::chrono::milliseconds(1200));
   out = {{"Studio", -48, false}, {"Neighbours 5G", -71, false}, {"Cafe", -80, true}};

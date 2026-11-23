@@ -24,6 +24,9 @@
 #ifndef FM1BUDDY_BIN
 #define FM1BUDDY_BIN "fm1buddy-cyd-s3.bin"
 #endif
+#ifndef FM1BUDDY_LAUNCHER_RETURN
+#define FM1BUDDY_LAUNCHER_RETURN 0
+#endif
 
 namespace hal {
 uint32_t millis();
@@ -51,6 +54,10 @@ uint32_t batteryMv();
 // the board off until the screen is touched (deep sleep): then it starts again, from nothing (the simulator only says
 // so). For a battery
 void sleep();
+// Managed FNK0104S builds only: a compatible Launcher is present at APP_TEST.
+bool launcherAvailable();
+// Returns an explanation if busy/unavailable; success sleeps into Launcher.
+const char* returnToLauncher();
 
 // Wi-Fi is off unless a job needs it
 struct Ap {

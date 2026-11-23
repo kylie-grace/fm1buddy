@@ -50,7 +50,44 @@ app/full-restore qualification in the coordinating project. Normal source behavi
 is preserved; no pedal firmware update has been performed. No automatic rollback
 or full hardware qualification is claimed.
 
-This patch does not add a return button or change reboot/power behavior. Existing
-Launcher deep-sleep return passed once; power-on/failure recovery and full-image
-restoration remain to be physically qualified.
+## Managed return control: v0.1.44-launcher.2
+
+The matched release now adds a **Return to Launcher** row at the top of Settings
+when built with `FM1BUDDY_LAUNCHER_RETURN=1` for the FNK0104S/ST7796. It is shown
+only when a readable APP_TEST image exists at `0x10000`, with ESP image magic,
+ESP32-S3 chip ID and a valid segment count. Standalone builds, other board
+profiles and the simulator keep their existing behavior and do not show the row.
+The previous self-updater guard remains unchanged.
+
+The common HAL operation also backs the managed UART `launcher` command. It
+refuses while a job is running (including firmware/loader/backup/update work), a
+WAV is recording or finishing, playback is active, or USB disk/recovery mode is
+in use. An idle connected pedal or computer does not block return. Runtime MIDI
+routing pauses without saving its setting; existing tracked-note cleanup gets a
+short USB drain opportunity. No new NVS save is introduced.
+
+The return operation requests a 100 ms timer wake and reuses the release's
+existing deep-sleep display/GPIO/log cleanup. The touch task must acknowledge
+stopping between readings first. A bounded failure cancels that request under
+the existing touch mutex and disables the new timer, keeping the error visible
+without entering an I2C operation behind a suspended task. Launcher must retain
+the qualified `DDLB=false` configuration; it releases the held backlight and
+touch-reset pads when it starts. Power-on/failure recovery and full-image
+restoration remain separate qualification work.
+
+Host checks compile the actual two HAL function bodies, with source/function
+SHA-256 evidence, against SDK/I/O stand-ins. Managed cases cover header checks,
+each busy condition, timer failure, touch timeout cancellation and the successful
+timer/sleep path; standalone and other-board builds prove the feature unavailable
+without hardware calls. Run `tools/test-launcher-return.ps1` in the established F:
+environment. Evidence: `F:\ESP32Platform\audit\host-tests\20261123-002437-fm1-return`.
+This does not test real GPIO timing, USB MIDI delivery, display readability or
+the visible Settings gesture. New MCU build and physical return checks are
+pending; the successful v1 sleep/touch test above is not a v2 button test.
+
+The coordinating `Build-Firmware.ps1 -Component FM1BuddyRelease` sets the visible
+version `v0.1.44-launcher.2` and managed flag. Install only its raw application in
+the existing owned FM1 slot after the usual independent verification; never
+replace the platform's table, bootloader, NVS or other applications with the
+standalone build bundle.
 Tracking and approval gates: https://gitea.katrax.xyz/katrax/esp32-platform

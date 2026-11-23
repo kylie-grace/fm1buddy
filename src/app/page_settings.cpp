@@ -60,6 +60,12 @@ static void hubAuto(lv_event_t* e) {
   settingsSave();
 }
 
+static void returnToLauncher(lv_event_t*) {
+  if (const char* why = hal::returnToLauncher()) {
+    toast(why, true);
+  }
+}
+
 // --------------------------------------------------------------------------------------------- update ---
 // fm1buddy's own update: "Check for update", which becomes "Download v0.1.37" when there's a newer release for this
 // board, until Settings is left (ui::settingsLeft)
@@ -172,6 +178,11 @@ void ui::settingsPage(lv_obj_t* page) {
   const Theme& t = theme();
   header(page, "Settings");
   lv_obj_t* body = scroller(page);
+  if (hal::launcherAvailable()) {
+    lv_obj_t* back = listRow(body, returnToLauncher, 0);
+    label(back, LV_SYMBOL_HOME "  Return to Launcher", &lv_font_montserrat_16, t.text);
+    line(back, "Choose another app", &lv_font_montserrat_14, t.dim);
+  }
   menuRow(body, LV_SYMBOL_WIFI "  Wi-Fi", settings.ssid[0] ? settings.ssid : "not set", wifiPage);
   menuRow(body, LV_SYMBOL_IMAGE "  Theme", t.name, themePage);
   menuRow(body, LV_SYMBOL_HOME "  Start on", START_NAMES[startPage()], startOnPage);

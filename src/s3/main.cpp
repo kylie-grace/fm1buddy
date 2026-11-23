@@ -13,6 +13,7 @@
 #include "hal.h"
 #include "jobs.h"
 #include "midi.h"
+#include "play.h"
 #include "record.h"
 #include "touch.h"
 #include "ui.h"
@@ -104,8 +105,18 @@ static int readPanel(hal::Finger* out) {
 static void touchTask(void*) {
   for (;;) {
     if (touchStop) {
+#if FM1BUDDY_LAUNCHER_RETURN && defined(ST7796_DRIVER)
+      // A failed explicit return may cancel before this acknowledgement. Check
+      // under the same lock as cancellation so the task cannot suspend afterward.
+      portENTER_CRITICAL(&touchMux);
+      const bool stop = touchStop.load();
+      if (stop) touchStopped = true;
+      portEXIT_CRITICAL(&touchMux);
+      if (stop) vTaskSuspend(0);
+#else
       touchStopped = true;
       vTaskSuspend(0);  // (for good: the board sleeps, and wakes as a new start)
+#endif
     }
     hal::Finger f[2];
     int n = readPanel(f);
@@ -217,6 +228,34 @@ void hal::sleep() {
   esp_deep_sleep_start();
 }
 
+const char* hal::returnToLauncher() {
+#if FM1BUDDY_LAUNCHER_RETURN && defined(ST7796_DRIVER)
+  if (!hal::launcherAvailable()) return "Launcher is unavailable on this installation.";
+  if (jobs::running) return "Finish the current job before returning to Launcher.";
+  if (record::recording()) return "Stop recording and let the WAV finish before returning.";
+  if (play::playing()) return "Stop playback before returning to Launcher.";
+  if (hal::diskMode()) return "Eject the USB disk before returning to Launcher.";
+  if (hal::recoveryMode()) return "Finish recovery before returning to Launcher.";
+  if (esp_sleep_enable_timer_wakeup(100000) != ESP_OK) return "Could not prepare the Launcher wake timer.";
+  touchStop = true;
+  for (uint32_t at = millis(); !touchStopped && uint32_t(millis() - at) < 500;) delay(1);
+  portENTER_CRITICAL(&touchMux);
+  const bool stopped = touchStopped.load();
+  if (!stopped) touchStop = false;
+  portEXIT_CRITICAL(&touchMux);
+  if (!stopped) {
+    esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
+    return "Touch is busy. Try returning again in a moment.";
+  }
+  midi::route(false); // release tracked notes; runtime only, no settings are saved
+  delay(30);         // let the USB host deliver its queued note-offs
+  hal::sleep();      // existing log/display/GPIO cleanup; timer also wakes without a tap
+  return "Could not return to Launcher."; // supported hardware normally never returns
+#else
+  return "Launcher return is unavailable on this board.";
+#endif
+}
+
 static uint32_t tick() {
   return millis();
 }
@@ -322,6 +361,8 @@ static void console() {
       Serial.printf("TSET %02X = %02X%s\n", x, v, ok ? "" : " (failed)");
     } else if (!strcmp(line, "sleep")) {
       hal::sleep();
+    } else if (!strcmp(line, "launcher") && hal::launcherAvailable()) {
+      if (const char* why = hal::returnToLauncher()) hal::log("launcher: %s", why);
     } else if (!strcmp(line, "usbmidi")) {
       hal::computerMidiSet(true);  // (restarts as USB MIDI for this computer)
     } else if (!strcmp(line, "shot")) {
