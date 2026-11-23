@@ -81,9 +81,10 @@ each busy condition, timer failure, touch timeout cancellation and the successfu
 timer/sleep path; standalone and other-board builds prove the feature unavailable
 without hardware calls. Run `tools/test-launcher-return.ps1` in the established F:
 environment. Evidence: `F:\ESP32Platform\audit\host-tests\20261123-002437-fm1-return`.
-This does not test real GPIO timing, USB MIDI delivery, display readability or
-the visible Settings gesture. Physical return checks remain pending; the
-successful v1 sleep/touch test above is not a v2 button test.
+These host checks do not test real GPIO timing, USB MIDI delivery, display
+readability or the visible Settings gesture. The separate physical common-HAL
+return result is recorded below; neither it nor the successful v1 sleep/touch
+test qualifies the v2 Settings-row gesture.
 
 The coordinating `Build-Firmware.ps1 -Component FM1BuddyRelease` sets the visible
 version `v0.1.44-launcher.2` and managed flag. Install only its raw application in
@@ -91,7 +92,7 @@ the existing owned FM1 slot after the usual independent verification; never
 replace the platform's table, bootloader, NVS or other applications with the
 standalone build bundle.
 
-### v2 build evidence, not deployment
+### v2 build evidence
 
 Source `c20b4b586e4427120849b0a374c2d2ea14c90fd1` built successfully with the
 unchanged matched-release `cyd-s3-4` platform/core pins and the flags above.
@@ -105,8 +106,44 @@ Raw application:
 - Visible `v0.1.44-launcher.2`, managed-return and existing self-update-guard text
   were checked in the image. Static RAM usage reported 130,924 bytes.
 
-This candidate has not been installed or booted as part of this component work.
-The owner-confirmed installed v1 remains the last physically verified FM1 build.
-Installation, namespace preservation, UART timer return, the visible Settings
-tap and real pedal/MIDI regression must be recorded separately when performed.
+### v2 installation and physical return milestone
+
+On 2026-11-23 the coordinating project installed the exact source `c20b4b5`
+application above through Launcher's UART installer, replacing only the existing
+FM1 application at `0x1A0000` in its `0x220000` allocation. Independent ROM
+verification matched SHA-256
+`d07360c470967e81dcd8deeb1e229673134daa4db368d42b16e4e23a22c60212`.
+All four raw application images matched their intended binaries; bootloader and
+partition table were unchanged and the table MD5 was valid. Six original
+`fm1buddy` records and the existing `vdeck` record remained byte-for-byte
+unchanged after programming, with zero page/entry/data CRC errors.
+
+Cold boot produced the FM1 banner. Sending the guarded UART `launcher` command,
+which invokes the same HAL function as the Settings row, returned to a responsive
+Launcher through the timer-wake path. The first automated request was unconfirmed
+because its read session closed immediately; the neutral-control-line retry kept
+readback open and confirmed Launcher identity. This is a physical common-HAL
+return result, not a host-test inference. The visible Settings-row touch gesture
+and real FM1 pedal/USB/MIDI behavior remain owner-run tests, not yet performed.
+Audit: `F:\ESP32Platform\audit\installs\20261123-010525-fm1-return-51f05038`.
+
+The current 4 MiB Outrigger store was fully read and independently ROM-verified
+at this milestone, preserving its post-runtime contents separately from the
+initial loader-only image:
+`F:\ESP32Platform\backups\20261123-010525-outrigger-store-ea1ed647\outr_store.bin`,
+SHA-256 `71dcf3f27af9add325e1efea411159a76423aa51aa1114aba197acfb7951ebec`.
+This region snapshot does not constitute a full-flash restore test.
+
+The v2 raw application, checksum file and README were copied to
+`/Firmware/FM1Buddy/v0.1.44-launcher.2` on SD and hash-verified. Existing native
+Stream Deck and Outrigger library files were unchanged. Flush, locked dismount,
+safe eject and responsive native Launcher serial return passed. Audit:
+`F:\ESP32Platform\audit\installs\20261123-011510-fm1-v2-library-625693f9`.
+The final SD backup contains 107 verified files / 12,999,376 bytes at
+`F:\ESP32Platform\backups\20261123-011835-sd-73247400`, with manifest SHA-256
+`f94efaf94511b763a79c14ce2af8b977cf4ac2269f0dc059d8993c8b679e215e`.
+Original flash/SD backups are retained. Full-image restoration, repeated
+switching, physical updater-guard checks and real pedal regression remain
+separate incomplete qualification; no full hardware acceptance is claimed.
+
 Tracking and approval gates: https://gitea.katrax.xyz/katrax/esp32-platform
