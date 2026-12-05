@@ -1,4 +1,17 @@
-> **Freenove / Launcher integration:** read [FREENOVE_PLATFORM.md](FREENOVE_PLATFORM.md) for this branch's changes, build identity, license boundaries and actual qualification. Upstream documentation is preserved below.
+# FM1 Buddy — Freenove FNK0104S edition
+
+This maintained source edition supports the Freenove touchscreen platform.
+Read [changes, build instructions and qualification](FREENOVE_PLATFORM.md) for this component's integration, tested version and limitations.
+
+**Recorded status:** Installed launcher.2; owner reports basic pedal operation
+
+**Upstream:** [konsumer/fm1buddy](https://github.com/konsumer/fm1buddy). Original authorship, Git history and license notices are retained.
+
+**Source license:** `GPL-3.0-only`. Dependencies and assets retain their separate terms.
+
+---
+
+## Preserved README
 
 # fm1buddy
 
