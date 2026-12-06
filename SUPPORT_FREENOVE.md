@@ -4,7 +4,7 @@ Report this edition's changes to the maintained fork you are using when its Issu
 
 The original upstream authors are credited in [the front page](README.md); they are not responsible for this downstream hardware/platform integration. Use [the fork bug-report template](.github/ISSUE_TEMPLATE/freenove.md) and read [the component guide](FREENOVE_PLATFORM.md) first.
 
-**Recorded qualification:** Installed launcher.2; owner reports basic pedal operation
+**Recorded qualification:** Installed launcher.2; owner reports basic FM1 operation
 
 ## Information that makes a report useful
 

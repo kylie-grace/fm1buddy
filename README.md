@@ -3,7 +3,7 @@
 This maintained source edition supports the Freenove touchscreen platform.
 Read [changes, build instructions and qualification](FREENOVE_PLATFORM.md) for this component's integration, tested version and limitations.
 
-**Recorded status:** Installed launcher.2; owner reports basic pedal operation
+**Recorded status:** Installed launcher.2; owner reports basic FM1 operation
 
 ## What this edition adds
 
