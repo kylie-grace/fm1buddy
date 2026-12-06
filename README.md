@@ -5,6 +5,14 @@ Read [changes, build instructions and qualification](FREENOVE_PLATFORM.md) for t
 
 **Recorded status:** Installed launcher.2; owner reports basic pedal operation
 
+## What this edition adds
+
+- Keep the matched v0.1.44 FM1 application and its existing FM1 features on the cyd-s3-4 target.
+- Offer an idle-only Return to Launcher action in managed builds and the matching UART command.
+- Guard screen self-updates from overwriting another app; FM1 update ownership remains separate.
+
+[Support for this fork](SUPPORT_FREENOVE.md) · [Contributing to this edition](CONTRIBUTING_FREENOVE.md)
+
 **Upstream:** [konsumer/fm1buddy](https://github.com/konsumer/fm1buddy). Original authorship, Git history and license notices are retained.
 
 **Source license:** `GPL-3.0-only`. Dependencies and assets retain their separate terms.
