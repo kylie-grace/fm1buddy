@@ -13,6 +13,8 @@ Read [changes, build instructions and qualification](FREENOVE_PLATFORM.md) for t
 
 [Support for this fork](SUPPORT_FREENOVE.md) · [Contributing to this edition](CONTRIBUTING_FREENOVE.md)
 
+[Maintained repository](https://github.com/kylie-grace/fm1buddy) · [Platform handbook](https://github.com/kylie-grace/esp32-platform)
+
 **Upstream:** [konsumer/fm1buddy](https://github.com/konsumer/fm1buddy). Original authorship, Git history and license notices are retained.
 
 **Source license:** `GPL-3.0-only`. Dependencies and assets retain their separate terms.
