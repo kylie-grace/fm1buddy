@@ -1,3 +1,7 @@
+![AppDeck component branding](docs/freenove/assets/fm1buddy.svg)
+
+AppDeck component branding illustration, not a screenshot.
+
 # FM1 Buddy — Freenove FNK0104S edition
 
 This maintained source edition supports the Freenove touchscreen platform.
@@ -13,11 +17,21 @@ Read [changes, build instructions and qualification](FREENOVE_PLATFORM.md) for t
 
 [Support for this fork](SUPPORT_FREENOVE.md) · [Contributing to this edition](CONTRIBUTING_FREENOVE.md)
 
-[Maintained repository](https://github.com/kylie-grace/fm1buddy) · [Platform handbook](https://github.com/kylie-grace/esp32-platform)
+**Codex-assisted engineering under the owner's direction.** [Credits and original authorship](CREDITS_FREENOVE.md).
+
+[Maintained repository](https://github.com/kylie-grace/fm1buddy)
 
 **Upstream:** [konsumer/fm1buddy](https://github.com/konsumer/fm1buddy). Original authorship, Git history and license notices are retained.
 
 **Source license:** `GPL-3.0-only`. Dependencies and assets retain their separate terms.
+
+Media notices: [AppDeck-Artwork-LICENSE.txt](docs/freenove/assets/licenses/AppDeck-Artwork-LICENSE.txt).
+
+## Interface views
+
+![Interface view](docs/screens/themes.png)
+
+**Upstream software view, not a current physical-board photograph.** Upstream FM1 Buddy software view; not a current Freenove device photograph.
 
 ---
 

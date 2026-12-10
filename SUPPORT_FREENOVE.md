@@ -1,6 +1,6 @@
 # Support: FM1 Buddy for Freenove
 
-[Maintained repository](https://github.com/kylie-grace/fm1buddy) · [Platform handbook](https://github.com/kylie-grace/esp32-platform)
+[Maintained repository](https://github.com/kylie-grace/fm1buddy)
 
 Report this edition's changes in [this maintained repository](https://github.com/kylie-grace/fm1buddy/issues) when its Issues feature is enabled.
 
